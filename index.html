@@ -1,66 +1,1129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#3D0B17" />
-  <title>RoseRaft™ — Gulkand-Fennel Botanical Gel Cubes | Liesha Foods Lab</title>
-  <meta name="description" content="Official Botanical Product Passport for RoseRaft™ Gulkand-Fennel Botanical Gel Cubes by Liesha Foods Lab, Pune, Maharashtra, India." />
+  <title>RoseRaft™ — Gulkand-Fennel Botanical Gel Cubes | Product Passport</title>
+  <meta name="description" content="Official FSSAI-aligned Digital Product Passport for RoseRaft™ Gulkand-Fennel Botanical Gel Cubes by Liesha Foods Lab, Pune, Maharashtra, India. Clean-label 7-ingredient botanical formula, nutritional facts, usage, and manufacturer details." />
   <meta name="author" content="Liesha Foods Lab, Pune, Maharashtra, India" />
+  <meta name="theme-color" content="#581122" />
 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              DEFAULT: '#581122',
+              deep: '#4A0D1C',
+              crimson: '#6E172C',
+              dark: '#380915',
+              plum: '#2B181C',
+              muted: '#5C3A41'
+            },
+            ivory: {
+              DEFAULT: '#FBF5F2',
+              pure: '#FFFFFF',
+              warm: '#F5EAE4',
+              tint: '#FFF9F5'
+            },
+            rosegold: {
+              DEFAULT: '#C99383',
+              light: '#DEC0B6',
+              pale: '#F1DDD6',
+              dark: '#8C5242'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            apothecary: '0 10px 30px -12px rgba(88, 17, 34, 0.14), 0 2px 10px -2px rgba(201, 147, 131, 0.22)',
+            goldglow: '0 0 0 1px rgba(201, 147, 131, 0.45), 0 12px 32px -10px rgba(88, 17, 34, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
 
   <style>
-    :root {
-      --burgundy-deep: #3D0B17;
-      --burgundy: #581122;
-      --burgundy-mid: #6E172C;
-      --rose-gold: #C88B77;
-      --rose-gold-soft: #E5C1B3;
-      --cream: #FBF5F2;
-      --cream-card: #FFFFFF;
-      --cream-tint: #F4E8E2;
-      --ink: #241518;
-      --ink-muted: #5C4449;
-      --border: #E6D3CB;
-      --veg-green: #007F3B;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    /* Base mobile-first setup */
+    html, body {
+      background-color: #FBF5F2;
+      color: #2B181C;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-      background: var(--cream);
-      color: var(--ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 16px;
-      line-height: 1.55;
+    /* Safe-area padding for notched iOS/Android phones */
+    .safe-top {
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
     }
 
-    body {
-      background: var(--cream);
-      overflow-x: hidden;
-      padding-bottom: calc(2.5rem + var(--safe-bottom));
+    /* High-contrast WCAG AAA (>10:1) deep royal burgundy display title */
+    .title-roseraft {
+      color: #581122;
+      background: linear-gradient(135deg, #4A0D1C 0%, #6E172C 50%, #4A0D1C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: clamp(2.65rem, 11vw, 4.1rem);
+      line-height: 1.06;
     }
 
-    /* Sticky Top Navbar */
-    .top-nav {
-      position: fixed;
+    /* Full-width immersive hero video viewport */
+    .hero-viewport {
+      width: 100%;
+      height: 78svh;
+      min-height: 520px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #5A1426 0%, #430D1B 58%, #380915 100%);
+    }
+    @media (min-width: 768px) {
+      .hero-viewport {
+        height: 94svh;
+        min-height: 660px;
+      }
+    }
+
+    /* Subtle top legibility scrim behind transparent nav */
+    .hero-top-scrim {
+      position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: calc(0.75rem + var(--safe-top)) 1rem 0.75rem;
-      transition: background 0.3s ease, border-color 0.3s ease, backdrop
+      height: 112px;
+      pointer-events: none;
+      z-index: 5;
+      background: linear-gradient(to bottom, rgba(40, 6, 15, 0.72) 0%, rgba(40, 6, 15, 0.28) 55%, rgba(40, 6, 15, 0) 100%);
+    }
+
+    /* Soft radial vignette to feather video edges into deep burgundy on narrow portrait phones */
+    .hero-edge-feather {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      background: radial-gradient(circle at 50% 44%, rgba(56, 9, 21, 0) 54%, rgba(56, 9, 21, 0.52) 100%);
+    }
+
+    /* Smooth 40% height multi-stop bottom dissolve into opaque #FBF5F2 */
+    .hero-bottom-dissolve {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 40%;
+      pointer-events: none;
+      z-index: 6;
+      background: linear-gradient(
+        to bottom,
+        rgba(251, 245, 242, 0) 0%,
+        rgba(251, 245, 242, 0.16) 26%,
+        rgba(251, 245, 242, 0.58) 56%,
+        rgba(251, 245, 242, 0.92) 82%,
+        #FBF5F2 100%
+      );
+    }
+
+    /* Frosted glass nav state when scrolled */
+    .nav-scrolled {
+      background-color: rgba(251, 245, 242, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201, 147, 131, 0.4);
+      box-shadow: 0 4px 18px -8px rgba(88, 17, 34, 0.16);
+    }
+
+    /* Crisp ivory wordmark shadow over dark hero video */
+    .nav-text-shadow {
+      text-shadow: 0 1px 8px rgba(30, 4, 11, 0.75);
+    }
+
+    /* Gentle end-of-loop softening pulse */
+    .video-loop-soften {
+      filter: brightness(1.05) saturate(0.92);
+      opacity: 0.78 !important;
+    }
+
+    /* Floating rose/gold particles for fallback emblem */
+    @keyframes floatParticle {
+      0%, 100% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0.35; }
+      50% { transform: translateY(-16px) translateX(6px) scale(1.2); opacity: 0.85; }
+    }
+    .particle {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #F1DDD6 0%, rgba(201, 147, 131, 0) 70%);
+      animation: floatParticle 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Gentle scroll cue bounce */
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
+      50% { transform: translateY(4px); opacity: 1; }
+    }
+    .animate-gentle-bounce {
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+
+    /* Hide scrollbar on horizontal quick-jump strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Accordion smooth transitions */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner { overflow: hidden; }
+    .accordion-item[data-open="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Subtle scroll-reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-section {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .animate-gentle-bounce, .particle {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-rosegold/30 selection:text-burgundy">
+
+  <!-- =====================================================================
+       FIXED COMPACT TOP NAVIGATION BAR
+       (Transparent over hero -> Frosted blush-cream glass when scrolled)
+       ===================================================================== -->
+  <header id="topNav" class="fixed top-0 left-0 right-0 z-50 safe-top pb-2.5 px-4 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
+      <!-- Brand Wordmark + Veg Symbol -->
+      <a href="#top" class="flex items-center gap-2 min-h-[44px] pr-2 shrink-0">
+        <span class="inline-flex items-center justify-center w-5 h-5 border-[1.5px] border-green-700 rounded-[3px] bg-white shadow-sm" title="100% Vegetarian" aria-label="Indian Vegetarian Symbol">
+          <span class="w-2.5 h-2.5 rounded-full bg-green-700"></span>
+        </span>
+        <span id="navBrandText" class="font-display font-bold text-xl tracking-wide text-ivory-tint nav-text-shadow transition-colors duration-300">
+          RoseRaft<sup class="text-[10px] font-sans">™</sup>
+        </span>
+      </a>
+
+      <!-- Compact Passport Pill -->
+      <a href="#nutrition" id="navCtaPill" class="inline-flex items-center justify-center min-h-[36px] px-3.5 rounded-full text-xs font-semibold tracking-wide text-ivory-tint bg-white/15 hover:bg-white/25 border border-white/30 backdrop-blur-md transition">
+        Nutrition Facts
+      </a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       1. FULL-WINDOW IMMERSIVE HERO VIDEO (PHONE-SMART FRAMING + DISSOLVE)
+       ===================================================================== -->
+  <section id="top" aria-label="RoseRaft Product Video Showcase" class="hero-viewport">
+    <div class="hero-top-scrim"></div>
+
+    <!-- Video Wrapper (Parallax Target) -->
+    <div id="videoWrapper" class="absolute inset-0 z-[2] w-full h-full will-change-transform transition-opacity duration-500 flex items-center justify-center">
+      <video
+        id="heroVideo"
+        class="w-full h-full object-contain sm:object-cover object-center transition-all duration-500"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      >
+        <source src="http://googleusercontent.com/generated_video_content/10333590486898768842" type="video/mp4" />
+        <source src="./roseraft-hero.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <!-- Subtle radial edge feather into deep burgundy -->
+    <div id="edgeFeather" class="hero-edge-feather"></div>
+
+    <!-- Thumb-Friendly Floating Glassmorphic Control Pill (Bottom-Right above dissolve) -->
+    <div id="videoControls" class="absolute bottom-[18%] right-3.5 sm:right-6 z-20 flex items-center gap-1 p-1 rounded-full bg-burgundy-dark/70 backdrop-blur-md border border-rosegold-light/45 shadow-lg">
+      <!-- Play / Pause (44px tap target) -->
+      <button
+        id="playPauseBtn"
+        type="button"
+        aria-label="Pause video"
+        title="Play / Pause"
+        class="w-11 h-11 rounded-full hover:bg-white/15 text-ivory-tint flex items-center justify-center transition active:scale-95"
+      >
+        <svg id="iconPause" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1" />
+          <rect x="14" y="4" width="4" height="16" rx="1" />
+        </svg>
+        <svg id="iconPlay" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.14v14l11-7-11-7z" />
+        </svg>
+      </button>
+
+      <!-- Mute / Unmute (44px tap target) -->
+      <button
+        id="muteBtn"
+        type="button"
+        aria-label="Unmute video"
+        title="Mute / Unmute"
+        class="w-11 h-11 rounded-full hover:bg-white/15 text-ivory-tint flex items-center justify-center transition active:scale-95"
+      >
+        <svg id="iconMuted" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg id="iconUnmuted" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+
+      <span class="w-px h-5 bg-rosegold-light/35"></span>
+
+      <!-- Fill / Fit Framing Toggle (44px height tap target) -->
+      <button
+        id="fitToggleBtn"
+        type="button"
+        aria-label="Toggle video fill or fit framing"
+        title="Switch between Fit & Fill framing"
+        class="px-3 min-h-[44px] rounded-full hover:bg-white/15 text-ivory-tint text-xs font-semibold tracking-wide flex items-center gap-1.5 transition active:scale-95"
+      >
+        <svg class="w-3.5 h-3.5 text-rosegold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <span id="fitLabel">Fit</span>
+      </button>
+    </div>
+
+    <!-- Graceful Animated Fallback (ONLY visible if video fails to load) -->
+    <div id="videoFallback" class="hidden absolute inset-0 z-[3] flex flex-col items-center justify-center text-center px-6 pb-20">
+      <span class="particle w-3 h-3 top-[22%] left-[18%]" style="animation-delay: 0s;"></span>
+      <span class="particle w-2 h-2 top-[34%] right-[20%]" style="animation-delay: 1.5s;"></span>
+      <span class="particle w-4 h-4 bottom-[38%] left-[26%]" style="animation-delay: 3s;"></span>
+
+      <div class="w-48 h-48 rounded-full border-2 border-rosegold-light/70 p-2.5 flex items-center justify-center bg-ivory-pure shadow-goldglow">
+        <div class="w-full h-full rounded-full border border-dashed border-rosegold flex flex-col items-center justify-center px-4">
+          <span class="text-[10px] uppercase tracking-[0.22em] text-burgundy font-bold">Nutraceutical</span>
+          <span class="font-display font-bold text-3xl text-burgundy leading-tight mt-1">RoseRaft</span>
+          <span class="text-xs font-serif italic text-burgundy-muted mt-0.5">Gulkand-Fennel</span>
+          <span class="text-[10px] uppercase tracking-widest text-rosegold-dark font-semibold mt-1">Botanical Gel Cubes</span>
+        </div>
+      </div>
+
+      <label for="localVideoInput" class="mt-5 inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-ivory-tint border border-rosegold-light/50 backdrop-blur-md cursor-pointer transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        Load Local .mp4 Preview
+      </label>
+      <input id="localVideoInput" type="file" accept="video/mp4,video/*" class="hidden" />
+    </div>
+
+    <!-- Smooth 40% Multi-Stop Bottom Dissolve into #FBF5F2 -->
+    <div class="hero-bottom-dissolve"></div>
+
+    <!-- Pulsing Scroll Cue Sitting Cleanly Above Dissolve -->
+    <div class="absolute bottom-3 left-0 right-0 z-10 flex justify-center px-4">
+      <a href="#product-header" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-ivory/90 border border-rosegold/55 text-burgundy text-xs font-bold tracking-wide shadow-sm backdrop-blur-sm">
+        <span>Scroll for Ingredients &amp; Nutrition</span>
+        <svg class="w-4 h-4 text-burgundy animate-gentle-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. HIGH-CONTRAST PRODUCT HEADER (SOLID #FBF5F2 SURFACE)
+       ===================================================================== -->
+  <section id="product-header" class="relative z-10 bg-ivory pt-4 pb-5 px-4">
+    <div class="max-w-xl mx-auto text-center">
+      <!-- Top Badges Row -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+        <!-- Indian Vegetarian Symbol -->
+        <span class="inline-flex items-center justify-center w-6 h-6 border-2 border-green-700 rounded-[4px] bg-white shadow-sm" title="100% Vegetarian" aria-label="Indian Vegetarian Symbol">
+          <span class="w-3 h-3 rounded-full bg-green-700"></span>
+        </span>
+
+        <!-- Nutraceutical Badge -->
+        <span class="px-3.5 py-1 rounded-full text-[11px] font-bold tracking-[0.18em] uppercase bg-burgundy text-ivory-pure">
+          NUTRACEUTICAL
+        </span>
+      </div>
+
+      <!-- High-Contrast Deep Royal Burgundy Display Title (>10:1 WCAG AAA) -->
+      <h1 class="font-display font-bold title-roseraft tracking-tight">
+        RoseRaft<sup class="text-xl sm:text-2xl font-sans font-semibold align-super">™</sup>
+      </h1>
+
+      <p class="font-serif text-2xl sm:text-3xl font-bold text-burgundy mt-1.5 leading-snug">
+        Gulkand-Fennel Botanical Gel Cubes
+      </p>
+      <p class="text-sm font-medium text-burgundy-muted mt-1">
+        Botanical Support for Post-Prandial Acidity
+      </p>
+
+      <!-- Menthol-Free Botanical Pill -->
+      <div class="mt-3.5 flex justify-center">
+        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-ivory-pure text-burgundy border border-rosegold shadow-sm">
+          Menthol-Free <span class="text-rosegold-dark">|</span> Pure Botanical &amp; Mulethi Blend
+        </span>
+      </div>
+
+      <!-- Regulatory Notice + Evergreen Quick-Specs Card -->
+      <div class="mt-5 bg-ivory-pure rounded-3xl p-4 border border-rosegold/45 shadow-apothecary space-y-3.5">
+        <div class="rounded-2xl bg-burgundy text-ivory-pure px-4 py-2.5">
+          <p class="text-xs sm:text-sm font-extrabold tracking-[0.16em] uppercase">
+            NOT FOR MEDICINAL USE
+          </p>
+        </div>
+
+        <!-- Clean 3-Column Evergreen Quick-Specs Strip -->
+        <div class="grid grid-cols-3 divide-x divide-rosegold/40 bg-ivory rounded-2xl border border-rosegold/35 py-3 px-1 text-center">
+          <div class="px-1">
+            <p class="text-[10px] uppercase tracking-wider text-burgundy-muted font-bold">Net Weight</p>
+            <p class="text-sm font-extrabold text-burgundy mt-0.5">150 g</p>
+            <p class="text-[11px] font-medium text-burgundy-muted">(20 Cubes)</p>
+          </div>
+          <div class="px-1">
+            <p class="text-[10px] uppercase tracking-wider text-burgundy-muted font-bold">Formula</p>
+            <p class="text-sm font-extrabold text-burgundy mt-0.5">7 Pure</p>
+            <p class="text-[11px] font-medium text-burgundy-muted">Botanicals</p>
+          </div>
+          <div class="px-1">
+            <p class="text-[10px] uppercase tracking-wider text-burgundy-muted font-bold">Servings</p>
+            <p class="text-sm font-extrabold text-burgundy mt-0.5">10 Servings</p>
+            <p class="text-[11px] font-medium text-burgundy-muted">Per Jar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STICKY THUMB-FRIENDLY QUICK-JUMP BAR (ACTIVE SECTION HIGHLIGHTING)
+       ===================================================================== -->
+  <nav aria-label="Quick Section Navigation" class="sticky top-[56px] z-40 bg-ivory/95 backdrop-blur-md border-y border-rosegold/35 py-2 px-3">
+    <div class="max-w-xl mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <a href="#ingredients" data-section="ingredients" class="jump-pill inline-flex items-center justify-center min-h-[44px] px-4 rounded-full text-xs font-bold whitespace-nowrap border transition bg-ivory-pure text-burgundy border-rosegold/50">
+        Ingredients
+      </a>
+      <a href="#nutrition" data-section="nutrition" class="jump-pill inline-flex items-center justify-center min-h-[44px] px-4 rounded-full text-xs font-bold whitespace-nowrap border transition bg-ivory-pure text-burgundy border-rosegold/50">
+        Nutrition
+      </a>
+      <a href="#usage-safety" data-section="usage-safety" class="jump-pill inline-flex items-center justify-center min-h-[44px] px-4 rounded-full text-xs font-bold whitespace-nowrap border transition bg-ivory-pure text-burgundy border-rosegold/50">
+        Usage &amp; Safety
+      </a>
+      <a href="#science-faq" data-section="science-faq" class="jump-pill inline-flex items-center justify-center min-h-[44px] px-4 rounded-full text-xs font-bold whitespace-nowrap border transition bg-ivory-pure text-burgundy border-rosegold/50">
+        Science FAQ
+      </a>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+       ===================================================================== -->
+  <main class="max-w-xl mx-auto px-4 pt-6 safe-bottom space-y-6">
+
+    <!-- ===================================================================
+         3. CLEAN-LABEL 7-INGREDIENT BOTANICAL SECTION
+         =================================================================== -->
+    <section id="ingredients" class="reveal-section scroll-mt-32 bg-ivory-pure rounded-3xl p-5 border border-rosegold/40 shadow-apothecary">
+      <div class="mb-4">
+        <span class="text-[11px] uppercase tracking-[0.18em] text-rosegold-dark font-bold">Clean-Label Botanical Formula</span>
+        <h2 class="font-serif font-bold text-3xl text-burgundy leading-tight mt-0.5">
+          7 Pure Natural Ingredients
+        </h2>
+        <p class="text-xs font-medium text-burgundy-muted mt-1">Listed in descending order of weight.</p>
+      </div>
+
+      <ol class="space-y-2.5">
+        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-ivory border border-rosegold/30">
+          <span class="w-6 h-6 rounded-full bg-burgundy text-ivory-pure text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <div>
+            <h3 class="text-sm font-bold text-burgundy">Water</h3>
+            <p class="text-xs text-burgundy-muted mt-0.5">Clean purified aqueous base.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-ivory border border-rosegold/30">
+          <span class="w-6 h-6 rounded-full bg-burgundy text-ivory-pure text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <div>
+            <h3 class="text-sm font-bold text-burgundy">Damask Rose Gulkand <span class="font-serif italic font-semibold text-burgundy-muted">(Rosa damascena petals &amp; raw cane sugar)</span></h3>
+            <p class="text-xs text-burgundy-muted mt-0.5">Naturally cooling floral sweetness.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-ivory border border-rosegold/30">
+          <span class="w-6 h-6 rounded-full bg-burgundy text-ivory-pure text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <div>
+            <h3 class="text-sm font-bold text-burgundy">Beetroot Juice</h3>
+            <p class="text-xs text-burgundy-muted mt-0.5">Natural ruby botanical colour.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-ivory border border-rosegold/30">
+          <span class="w-6 h-6 rounded-full bg-burgundy text-ivory-pure text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+          <div>
+            <h3 class="text-sm font-bold text-burgundy">Agar-Agar</h3>
+            <p class="text-xs text-burgundy-muted mt-0.5">Plant-based vegetarian gelling agent.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-ivory border border-rosegold/30">
+          <span class="w-6 h-6 rounded-full bg-burgundy text-ivory-pure text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+          <div>
+            <h3 class="text-sm font-bold text-burgundy">Fennel Seeds <span class="font-serif italic font-semibold text-burgundy-muted">(Foeniculum vulgare)</span></h3>
+            <p class="text-xs text-burgundy-muted mt-0.5">Traditional post-meal digestive comfort.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-ivory border border-rosegold/30">
+          <span class="w-6 h-6 rounded-full bg-burgundy text-ivory-pure text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">6</span>
+          <div>
+            <h3 class="text-sm font-bold text-burgundy">Mulethi Powder <span class="font-serif italic font-semibold text-burgundy-muted">(Glycyrrhiza glabra root)</span></h3>
+            <p class="text-xs text-burgundy-muted mt-0.5">Soothing botanical mucilage support.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-ivory border border-rosegold/30">
+          <span class="w-6 h-6 rounded-full bg-burgundy text-ivory-pure text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">7</span>
+          <div>
+            <h3 class="text-sm font-bold text-burgundy">Green Cardamom <span class="font-serif italic font-semibold text-burgundy-muted">(Elettaria cardamomum)</span></h3>
+            <p class="text-xs text-burgundy-muted mt-0.5">Aromatic carminative finish.</p>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Clean-Label Promise Badges -->
+      <div class="mt-5 pt-4 border-t border-rosegold/30 flex flex-wrap gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-ivory-warm text-burgundy border border-rosegold/50">
+          <span class="w-1.5 h-1.5 rounded-full bg-burgundy"></span> Zero Menthol
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-ivory-warm text-burgundy border border-rosegold/50">
+          <span class="w-1.5 h-1.5 rounded-full bg-burgundy"></span> Zero Artificial Sweeteners / Polyols
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-ivory-warm text-burgundy border border-rosegold/50">
+          <span class="w-1.5 h-1.5 rounded-full bg-burgundy"></span> Zero Synthetic Dyes
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-ivory-warm text-burgundy border border-rosegold/50">
+          <span class="w-1.5 h-1.5 rounded-full bg-burgundy"></span> Zero Chemical Raising Agents
+        </span>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. MOBILE-OPTIMIZED FSSAI NUTRITIONAL INFORMATION TABLE
+            (Fits 360px portrait phones cleanly with ZERO horizontal scroll)
+         =================================================================== -->
+    <section id="nutrition" class="reveal-section scroll-mt-32 bg-ivory-pure rounded-3xl p-4 sm:p-5 border border-rosegold/40 shadow-apothecary">
+      <div class="mb-4 px-1">
+        <span class="text-[11px] uppercase tracking-[0.18em] text-rosegold-dark font-bold">FSSAI Regulatory Format</span>
+        <h2 class="font-serif font-bold text-3xl text-burgundy leading-tight mt-0.5">
+          Nutritional Information
+        </h2>
+        <p class="mt-1.5 text-xs font-semibold text-burgundy-muted">
+          Approx. Values | Serving Size: 2 Cubes (15 g) | Servings Per Jar: 10
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-burgundy/30 overflow-hidden">
+        <table class="w-full table-fixed text-left border-collapse text-[12px] sm:text-sm">
+          <thead>
+            <tr class="bg-burgundy text-ivory-pure">
+              <th scope="col" class="w-[46%] py-2.5 px-2.5 sm:px-3 font-bold">Nutrient</th>
+              <th scope="col" class="w-[19%] py-2.5 px-1.5 sm:px-2.5 text-right font-bold">Per 100 g</th>
+              <th scope="col" class="w-[20%] py-2.5 px-1.5 sm:px-2.5 text-right font-bold">Per 15 g</th>
+              <th scope="col" class="w-[15%] py-2.5 px-2 sm:px-2.5 text-right font-bold">% RDA*</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-rosegold/30 bg-ivory-pure text-burgundy-plum">
+            <tr>
+              <td class="py-2.5 px-2.5 sm:px-3 font-bold text-burgundy">Energy</td>
+              <td class="py-2.5 px-1.5 sm:px-2.5 text-right tabular-nums">48 kcal</td>
+              <td class="py-2.5 px-1.5 sm:px-2.5 text-right font-semibold tabular-nums">7.2 kcal</td>
+              <td class="py-2.5 px-2 sm:px-2.5 text-right tabular-nums">0.4%</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-2.5 sm:px-3 font-bold text-burgundy">Protein</td>
+              <td class="py-2.5 px-1.5 sm:px-2.5 text-right tabular-nums">0.4 g</td>
+              <td class="py-2.5 px-1.5 sm:px-2.5 text-right font-semibold tabular-nums">0.06 g</td>
+              <td class="py-2.5 px-2 sm:px-2.5 text-right tabular-nums">0.1%</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-2.5 sm:px-3 font-bold text-burgundy">Total Carbohydrate</td>
+              <td class="py-2.5 px-1.5 sm:px-2.5 text-right tabular-nums">11.4 g</td>
+              <td class="py-2.5 px-1.5 sm:px-2.5 text-right font-semibold tabular-nums">1.71 g</td>
+              <td class="py-2.5 px-2 sm:px-2.5 text-right text-burgundy-muted">—</td>
+            </tr>
+            <tr class="bg-ivory/75">
+              <td class="py-2 px-2.5 sm:px-3 pl-4 font-medium">
+                — Total Sugars
+                <span class="block text-[10px] leading-tight text-burgundy-muted">Naturally occurring from Gulkand &amp; Beetroot</span>
+              </td>
+              <td class="py-2 px-1.5 sm:px-2.5 text-right tabular-nums align-top">7.6 g</td>
+              <td class="py-2 px-1.5 sm:px-2.5 text-right tabular-nums align-top">1.14 g</td>
+              <td class="py-2 px-2 sm:px-2.5 text-right text-burgundy-muted align-top">—</td>
+            </tr>
+            <tr class="bg-ivory/75">
+              <td class="py-2 px-2.5 sm:px-3 pl-4 font-medium">— Added Refined Sucrose</td>
+              <td class="py-2 px-1.5 sm:px-2.5 text-right tabular-nums">0.0 g</td>
+              <td class="py-2 px-1.5 sm:px-2.5 text-right tabular-nums">0.00 g</td>
+              <td class="py-2 px-2 sm:px-2.5 text-right tabular-nums">0.0%</td>
+            </tr>
+            <tr class="bg-ivory/75">
+              <td class="py-2 px-2.5 sm:px-3 pl-4 font-medium">— Polyols</td>
+              <td class="py-2 px-1.5 sm:px-2.5 text-right tabular-nums">0.0 g</td>
+              <td class="py-2 px-1.5 sm:px-2.5 text-right tabular-nums">0.00 g</td>
+              <td class="py-2 px-2 sm:px-2.5 text-right text-burgundy-muted">—</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-2.5 sm:px-3 font-bold text-burgundy">Dietary Fibre</td>
+              <td class="py-2.5 px-1.5 sm:px-2.5 text-right tabular-nums">1.8 g</td>
+              <td class="py-2.5 px-1.5 sm:px-2.5 text-right font-semibold tabular-nums">0.27 g</td>
+              <td class="py-2.5 px-2 sm:px-2.5 text-right tabular-nums">0.9%</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-2.5 sm:px-3 font-bold text-burgundy">
+                Total Fat
+                <span class="block text-[10px] font-normal text-burgundy-muted">Sat. 0 g | Trans 0 g</span>
+              </td>
+              <td class="py-2.5 px-1.5 sm:px-2.5 text-right tabular-nums align-top">0.1 g</td>
+              <td class="py-2.5 px-1.5 sm:px-2.5 text-right font-semibold tabular-nums align-top">0.02 g</td>
+              <td class="py-2.5 px-2 sm:px-2.5 text-right tabular-nums align-top">0.03%</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-2.5 sm:px-3 font-bold text-burgundy">
+                Sodium
+                <span class="block text-[10px] font-normal text-burgundy-muted">Naturally occurring</span>
+              </td>
+              <td class="py-2.5 px-1.5 sm:px-2.5 text-right tabular-nums align-top">18 mg</td>
+              <td class="py-2.5 px-1.5 sm:px-2.5 text-right font-semibold tabular-nums align-top">2.7 mg</td>
+              <td class="py-2.5 px-2 sm:px-2.5 text-right tabular-nums align-top">0.1%</td>
+            </tr>
+
+            <!-- Highlighted Botanical Active Row -->
+            <tr class="bg-burgundy/10 border-t-2 border-burgundy/35">
+              <td colspan="4" class="py-1.5 px-2.5 sm:px-3 text-[10px] font-extrabold uppercase tracking-[0.14em] text-burgundy">
+                Botanical Active
+              </td>
+            </tr>
+            <tr class="bg-rosegold-pale/45">
+              <td class="py-3 px-2.5 sm:px-3 font-bold text-burgundy">
+                Mulethi
+                <span class="block text-[10px] font-serif italic font-semibold text-burgundy-muted">Glycyrrhiza glabra Root Powder</span>
+              </td>
+              <td class="py-3 px-1.5 sm:px-2.5 text-right font-bold tabular-nums text-burgundy align-top">1,667 mg</td>
+              <td class="py-3 px-1.5 sm:px-2.5 text-right font-extrabold tabular-nums text-burgundy align-top">250 mg</td>
+              <td class="py-3 px-2 sm:px-2.5 text-right text-burgundy-muted align-top">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mt-3 px-1 text-[11px] leading-relaxed text-burgundy-muted font-medium">
+        * % Recommended Dietary Allowance (RDA) calculated per ICMR-NIN guidelines for a sedentary adult (2,000 kcal/day).
+      </p>
+    </section>
+
+    <!-- ===================================================================
+         5. RECOMMENDED USAGE, ADVISORIES & STORAGE CARDS
+         =================================================================== -->
+    <section id="usage-safety" class="reveal-section scroll-mt-32 space-y-4">
+      <!-- Recommended Usage -->
+      <div class="bg-ivory-pure rounded-3xl p-5 border border-rosegold/40 shadow-apothecary">
+        <div class="flex items-center gap-2.5 mb-2.5">
+          <span class="w-9 h-9 rounded-full bg-burgundy text-ivory-pure flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </span>
+          <h2 class="font-serif font-bold text-2xl text-burgundy">Recommended Usage</h2>
+        </div>
+        <p class="text-sm text-burgundy-plum leading-relaxed">
+          Chew <strong class="text-burgundy">2 cubes (15 g)</strong> thoroughly <strong class="text-burgundy">15 minutes after major meals</strong> and before bedtime. Do not swallow whole. <strong class="text-burgundy">Not to exceed 6 cubes/day.</strong>
+        </p>
+      </div>
+
+      <!-- Mandatory Advisories -->
+      <div class="bg-ivory-pure rounded-3xl p-5 border-2 border-burgundy/40 shadow-apothecary">
+        <div class="flex items-center gap-2.5 mb-3">
+          <span class="w-9 h-9 rounded-full bg-burgundy text-ivory-pure flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </span>
+          <h2 class="font-serif font-bold text-2xl text-burgundy">Mandatory Advisories</h2>
+        </div>
+        <ul class="space-y-2 text-sm text-burgundy-plum list-disc pl-5 leading-relaxed">
+          <li><strong class="uppercase tracking-wide text-burgundy">NOT FOR MEDICINAL USE.</strong></li>
+          <li>Not a substitute for a varied diet.</li>
+          <li>Keep out of reach of children.</li>
+          <li>
+            <strong class="text-burgundy">Mulethi Advisory:</strong> Consult a physician if hypertensive, pregnant, or lactating.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Storage Instructions -->
+      <div class="bg-ivory-pure rounded-3xl p-5 border border-rosegold/40 shadow-apothecary">
+        <div class="flex items-center gap-2.5 mb-2.5">
+          <span class="w-9 h-9 rounded-full bg-ivory-warm text-burgundy border border-rosegold flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+            </svg>
+          </span>
+          <h2 class="font-serif font-bold text-2xl text-burgundy">Storage</h2>
+        </div>
+        <p class="text-sm text-burgundy-plum leading-relaxed">
+          Store refrigerated (<strong class="text-burgundy">4–8°C</strong>) or in a cool, dry place away from direct sunlight. Keep container tightly closed.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. INTERACTIVE BOTANICAL SCIENCE FAQ ACCORDION (44px+ TAP TARGETS)
+         =================================================================== -->
+    <section id="science-faq" aria-label="Botanical Science FAQ" class="reveal-section scroll-mt-32 bg-ivory-pure rounded-3xl p-5 border border-rosegold/40 shadow-apothecary">
+      <div class="mb-4">
+        <span class="text-[11px] uppercase tracking-[0.18em] text-rosegold-dark font-bold">Formulation Insights</span>
+        <h2 class="font-serif font-bold text-3xl text-burgundy leading-tight mt-0.5">
+          Botanical Science FAQ
+        </h2>
+      </div>
+
+      <div class="space-y-2.5" id="faqAccordion">
+        <!-- FAQ 1 -->
+        <div class="accordion-item rounded-2xl border border-rosegold/40 bg-ivory overflow-hidden" data-open="true">
+          <button type="button" class="accordion-trigger w-full min-h-[52px] flex items-center justify-between gap-3 px-4 py-3.5 text-left font-bold text-sm text-burgundy hover:bg-ivory-warm/70 transition">
+            <span>1. Why is RoseRaft strictly Menthol-Free?</span>
+            <svg class="accordion-chevron w-5 h-5 text-burgundy shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="px-4 pb-4 text-sm text-burgundy-plum leading-relaxed">
+                Menthol and peppermint can relax the lower esophageal sphincter (LES), allowing stomach acid to rise more easily. RoseRaft relies on Damask rose Gulkand and fennel to cool naturally while preserving LES tone.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="accordion-item rounded-2xl border border-rosegold/40 bg-ivory overflow-hidden" data-open="false">
+          <button type="button" class="accordion-trigger w-full min-h-[52px] flex items-center justify-between gap-3 px-4 py-3.5 text-left font-bold text-sm text-burgundy hover:bg-ivory-warm/70 transition">
+            <span>2. Why Beetroot Juice instead of synthetic red colour?</span>
+            <svg class="accordion-chevron w-5 h-5 text-burgundy shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="px-4 pb-4 text-sm text-burgundy-plum leading-relaxed">
+                Beetroot betalains hold a vibrant, natural ruby hue where delicate rose petal pigments tend to dull in neutral aqueous infusions—delivering clean-label visual appeal with zero synthetic dyes.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="accordion-item rounded-2xl border border-rosegold/40 bg-ivory overflow-hidden" data-open="false">
+          <button type="button" class="accordion-trigger w-full min-h-[52px] flex items-center justify-between gap-3 px-4 py-3.5 text-left font-bold text-sm text-burgundy hover:bg-ivory-warm/70 transition">
+            <span>3. How do Gulkand, Fennel, Cardamom &amp; Mulethi work together?</span>
+            <svg class="accordion-chevron w-5 h-5 text-burgundy shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="px-4 pb-4 text-sm text-burgundy-plum leading-relaxed">
+                Cooling Damask rose Gulkand, carminative Fennel and Green Cardamom, and soothing Mulethi root are suspended in a chewable plant-based Agar-Agar gel for gentle, pleasant post-meal digestive comfort.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. EVERGREEN MANUFACTURER FOOTER
+         =================================================================== -->
+    <footer id="product-info" class="reveal-section bg-burgundy text-ivory-pure rounded-3xl p-5 border border-rosegold/55 shadow-goldglow">
+      <div class="text-center mb-4">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-rosegold-light font-bold">Official Product Passport</span>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ivory-pure mt-0.5">
+          Manufacturer &amp; Pack Details
+        </h2>
+      </div>
+
+      <!-- Prominent Jar-Base Callout Pill -->
+      <div class="mb-4 rounded-2xl bg-ivory-tint/15 border border-rosegold-light/50 px-4 py-3 text-center">
+        <p class="text-xs font-semibold text-ivory-tint leading-relaxed">
+          For Batch No., Mfg. Date, Best Before &amp; MRP (Incl. of all taxes), please refer to the base of the jar.
+        </p>
+      </div>
+
+      <!-- Evergreen Passport Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="rounded-2xl bg-burgundy-dark/65 border border-rosegold/30 p-3.5 sm:col-span-2">
+          <p class="text-[10px] uppercase tracking-wider text-rosegold-light font-bold">Manufactured &amp; Marketed By</p>
+          <p class="font-bold text-ivory-pure mt-0.5">Liesha Foods Lab, Pune, Maharashtra, India</p>
+        </div>
+
+        <div class="rounded-2xl bg-burgundy-dark/65 border border-rosegold/30 p-3.5">
+          <p class="text-[10px] uppercase tracking-wider text-rosegold-light font-bold">Customer Care</p>
+          <a href="mailto:care@roseraft.in" class="inline-flex items-center min-h-[32px] font-bold text-rosegold-pale underline decoration-rosegold-light/60 underline-offset-4 mt-0.5">
+            care@roseraft.in
+          </a>
+        </div>
+
+        <div class="rounded-2xl bg-burgundy-dark/65 border border-rosegold/30 p-3.5">
+          <p class="text-[10px] uppercase tracking-wider text-rosegold-light font-bold">FSSAI Lic. No.</p>
+          <p class="font-bold text-ivory-pure mt-0.5">Prototype Educational Batch</p>
+        </div>
+
+        <div class="rounded-2xl bg-burgundy-dark/65 border border-rosegold/30 p-3.5 sm:col-span-2">
+          <p class="text-[10px] uppercase tracking-wider text-rosegold-light font-bold">Net Weight</p>
+          <p class="font-bold text-ivory-pure mt-0.5">150 g (20 Cubes)</p>
+        </div>
+      </div>
+
+      <!-- Crisp Inline SVG EAN-13 Barcode (8 908012 345015) -->
+      <div class="mt-5 flex flex-col items-center">
+        <div class="bg-white rounded-xl px-5 py-3 shadow-md inline-flex flex-col items-center">
+          <svg class="w-52 h-14" viewBox="0 0 220 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EAN-13 Barcode 8 908012 345015">
+            <rect x="14" y="2" width="2" height="44" fill="#111" />
+            <rect x="18" y="2" width="2" height="44" fill="#111" />
+            <rect x="23" y="2" width="3" height="38" fill="#111" />
+            <rect x="28" y="2" width="1.5" height="38" fill="#111" />
+            <rect x="33" y="2" width="2" height="38" fill="#111" />
+            <rect x="37" y="2" width="4" height="38" fill="#111" />
+            <rect x="44" y="2" width="1.5" height="38" fill="#111" />
+            <rect x="48" y="2" width="3" height="38" fill="#111" />
+            <rect x="54" y="2" width="2" height="38" fill="#111" />
+            <rect x="59" y="2" width="1.5" height="38" fill="#111" />
+            <rect x="63" y="2" width="3.5" height="38" fill="#111" />
+            <rect x="70" y="2" width="2" height="38" fill="#111" />
+            <rect x="74" y="2" width="1.5" height="38" fill="#111" />
+            <rect x="79" y="2" width="3" height="38" fill="#111" />
+            <rect x="85" y="2" width="2" height="38" fill="#111" />
+            <rect x="90" y="2" width="3.5" height="38" fill="#111" />
+            <rect x="97" y="2" width="1.5" height="38" fill="#111" />
+            <rect x="101" y="2" width="2" height="38" fill="#111" />
+            <rect x="107" y="2" width="1.5" height="44" fill="#111" />
+            <rect x="111" y="2" width="1.5" height="44" fill="#111" />
+            <rect x="116" y="2" width="3" height="38" fill="#111" />
+            <rect x="122" y="2" width="1.5" height="38" fill="#111" />
+            <rect x="126" y="2" width="4" height="38" fill="#111" />
+            <rect x="133" y="2" width="2" height="38" fill="#111" />
+            <rect x="138" y="2" width="1.5" height="38" fill="#111" />
+            <rect x="142" y="2" width="3" height="38" fill="#111" />
+            <rect x="148" y="2" width="2" height="38" fill="#111" />
+            <rect x="153" y="2" width="3.5" height="38" fill="#111" />
+            <rect x="159" y="2" width="1.5" height="38" fill="#111" />
+            <rect x="164" y="2" width="2.5" height="38" fill="#111" />
+            <rect x="170" y="2" width="1.5" height="38" fill="#111" />
+            <rect x="174" y="2" width="3.5" height="38" fill="#111" />
+            <rect x="181" y="2" width="2" height="38" fill="#111" />
+            <rect x="186" y="2" width="1.5" height="38" fill="#111" />
+            <rect x="191" y="2" width="3" height="38" fill="#111" />
+            <rect x="198" y="2" width="2" height="44" fill="#111" />
+            <rect x="202" y="2" width="2" height="44" fill="#111" />
+            <text x="110" y="54" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" letter-spacing="2.2" fill="#111">
+              8 908012 345015
+            </text>
+          </svg>
+        </div>
+
+        <p class="text-[11px] text-rosegold-pale mt-4 text-center font-medium">
+          © Liesha Foods Lab, Pune, Maharashtra, India
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- =====================================================================
+       JAVASCRIPT: MOBILE VIDEO CONTROLS, PARALLAX, END-OF-LOOP BLEND,
+       SCROLL-REACTIVE NAV, ACTIVE QUICK-JUMP OBSERVER & FAQ ACCORDION
+       ===================================================================== -->
+  <script>
+    (function () {
+      const topNav = document.getElementById('topNav');
+      const navBrandText = document.getElementById('navBrandText');
+      const navCtaPill = document.getElementById('navCtaPill');
+
+      const video = document.getElementById('heroVideo');
+      const videoWrapper = document.getElementById('videoWrapper');
+      const videoFallback = document.getElementById('videoFallback');
+
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const iconPlay = document.getElementById('iconPlay');
+      const iconPause = document.getElementById('iconPause');
+      const muteBtn = document.getElementById('muteBtn');
+      const iconMuted = document.getElementById('iconMuted');
+      const iconUnmuted = document.getElementById('iconUnmuted');
+      const fitToggleBtn = document.getElementById('fitToggleBtn');
+      const fitLabel = document.getElementById('fitLabel');
+      const localVideoInput = document.getElementById('localVideoInput');
+
+      let failedSources = 0;
+      const sources = video.querySelectorAll('source');
+
+      // Track framing mode: default 'Fit' on portrait phones (<640px) so circular lid isn't sliced
+      let isFillMode = window.innerWidth >= 640;
+      fitLabel.textContent = isFillMode ? 'Fill' : 'Fit';
+
+      function showFallback() {
+        videoWrapper.classList.add('hidden');
+        videoFallback.classList.remove('hidden');
+      }
+
+      function showVideo() {
+        videoFallback.classList.add('hidden');
+        videoWrapper.classList.remove('hidden');
+      }
+
+      function updatePlayIcons() {
+        if (video.paused) {
+          iconPlay.classList.remove('hidden');
+          iconPause.classList.add('hidden');
+          playPauseBtn.setAttribute('aria-label', 'Play video');
+        } else {
+          iconPlay.classList.add('hidden');
+          iconPause.classList.remove('hidden');
+          playPauseBtn.setAttribute('aria-label', 'Pause video');
+        }
+      }
+
+      function updateMuteIcons() {
+        if (video.muted) {
+          iconMuted.classList.remove('hidden');
+          iconUnmuted.classList.add('hidden');
+          muteBtn.setAttribute('aria-label', 'Unmute video');
+        } else {
+          iconMuted.classList.add('hidden');
+          iconUnmuted.classList.remove('hidden');
+          muteBtn.setAttribute('aria-label', 'Mute video');
+        }
+      }
+
+      sources.forEach(function (src) {
+        src.addEventListener('error', function () {
+          failedSources += 1;
+          if (failedSources >= sources.length) showFallback();
+        });
+      });
+
+      video.addEventListener('error', function () {
+        if (failedSources >= sources.length || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+          showFallback();
+        }
+      });
+
+      window.addEventListener('DOMContentLoaded', function () {
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.then(updatePlayIcons).catch(updatePlayIcons);
+        }
+      });
+
+      playPauseBtn.addEventListener('click', function () {
+        if (video.paused) {
+          video.play().catch(function () {});
+        } else {
+          video.pause();
+        }
+        updatePlayIcons();
+      });
+
+      video.addEventListener('play', updatePlayIcons);
+      video.addEventListener('pause', updatePlayIcons);
+
+      muteBtn.addEventListener('click', function () {
+        video.muted = !video.muted;
+        updateMuteIcons();
+      });
+
+      // Fill (object-cover) / Fit (object-contain) toggle
+      fitToggleBtn.addEventListener('click', function () {
+        isFillMode = !isFillMode;
+        video.classList.remove('object-contain', 'sm:object-cover', 'object-cover');
+        if (isFillMode) {
+          video.classList.add('object-cover');
+          fitLabel.textContent = 'Fill';
+        } else {
+          video.classList.add('object-contain');
+          fitLabel.textContent = 'Fit';
+        }
+      });
+
+      // Gentle end-of-loop softening during final 1.2s
+      video.addEventListener('timeupdate', function () {
+        if (!video.duration || isNaN(video.duration)) return;
+        const remaining = video.duration - video.currentTime;
+        if (remaining <= 1.2 && remaining > 0) {
+          video.classList.add('video-loop-soften');
+        } else {
+          video.classList.remove('video-loop-soften');
+        }
+      });
+
+      // Scroll-reactive frosted glass nav + subtle hero parallax
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function handleScroll() {
+        const scrollY = window.scrollY || window.pageYOffset;
+        const vh = window.innerHeight || 750;
+
+        if (scrollY > 36) {
+          topNav.classList.add('nav-scrolled');
+          navBrandText.classList.remove('text-ivory-tint', 'nav-text-shadow');
+          navBrandText.classList.add('text-burgundy');
+          navCtaPill.classList.remove('text-ivory-tint', 'bg-white/15', 'hover:bg-white/25', 'border-white/30');
+          navCtaPill.classList.add('text-ivory-pure', 'bg-burgundy', 'hover:bg-burgundy-crimson', 'border-burgundy');
+        } else {
+          topNav.classList.remove('nav-scrolled');
+          navBrandText.classList.add('text-ivory-tint', 'nav-text-shadow');
+          navBrandText.classList.remove('text-burgundy');
+          navCtaPill.classList.add('text-ivory-tint', 'bg-white/15', 'hover:bg-white/25', 'border-white/30');
+          navCtaPill.classList.remove('text-ivory-pure', 'bg-burgundy', 'hover:bg-burgundy-crimson', 'border-burgundy');
+        }
+
+        if (!prefersReducedMotion && scrollY <= vh) {
+          const progress = Math.min(scrollY / vh, 1);
+          const translateY = scrollY * 0.2;
+          const opacity = Math.max(0.3, 1 - progress * 0.65);
+          videoWrapper.style.transform = 'translate3d(0, ' + translateY.toFixed(1) + 'px, 0)';
+          videoWrapper.style.opacity = opacity.toFixed(3);
+        }
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // Local .mp4 preview loader
+      localVideoInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const objectUrl = URL.createObjectURL(file);
+          video.src = objectUrl;
+          video.load();
+          showVideo();
+          video.play().catch(function () {});
+          updatePlayIcons();
+        } catch (err) {
+          showFallback();
+        }
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.accordion-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const item = trigger.closest('.accordion-item');
+          const isOpen = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', isOpen ? 'false' : 'true');
+        });
+      });
+
+      // Active Quick-Jump Pill Highlighting + Subtle Scroll Reveal via IntersectionObserver
+      const jumpPills = document.querySelectorAll('.jump-pill');
+      const trackedSections = ['ingredients', 'nutrition', 'usage-safety', 'science-faq']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      function setActivePill(sectionId) {
+        jumpPills.forEach(function (pill) {
+          const isMatch = pill.getAttribute('data-section') === sectionId;
+          if (isMatch) {
+            pill.classList.remove('bg-ivory-pure', 'text-burgundy', 'border-rosegold/50');
+            pill.classList.add('bg-burgundy', 'text-ivory-pure', 'border-burgundy');
+          } else {
+            pill.classList.add('bg-ivory-pure', 'text-burgundy', 'border-rosegold/50');
+            pill.classList.remove('bg-burgundy', 'text-ivory-pure', 'border-burgundy');
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                setActivePill(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 }
+        );
+        trackedSections.forEach(function (sec) { navObserver.observe(sec); });
+
+        const revealObserver = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        document.querySelectorAll('.reveal-section').forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        document.querySelectorAll('.reveal-section').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
